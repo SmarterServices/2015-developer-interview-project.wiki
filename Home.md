@@ -14,8 +14,32 @@ http://mock-api.smartermeasure.com/v4/
 
 ### /results
 
-The results resource will return all the assessment results.
+The results resource will return all the assessment results based on the criteria passed.
 
+#### Filter Options
+
+* first_name
+* last_name
+* email_address
+* user_id
+
+#### Example Request
+
+```
+// To get all the results
+curl -X GET http://cron-service:3000/v4/api/results
+
+// To get the second page of results
+curl -X GET http://cron-service:3000/v4/api/results?page=2
+
+// To limit the number of records to 10 and get the 5th page of results
+curl -X GET http://cron-service:3000/v4/api/results?page=5&page_size=10
+
+// To filter by last name
+curl -X GET http://cron-service:3000/v4/api/results?last_name=jones
+```
+
+#### Example Response
 ```
 {
     "page": 1,
@@ -96,6 +120,5 @@ The results resource will return all the assessment results.
         {....}
     ]
 }
-
 ```
 
